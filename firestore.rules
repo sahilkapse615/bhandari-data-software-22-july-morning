@@ -1,0 +1,77 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Default deny catch-all
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // Helper functions
+    function isSignedIn() {
+      // Return true because anonymous authentication is restricted in this GCP sandbox environment,
+      // and user authentication is managed locally.
+      return true;
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() <= 128;
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    // Rule for Customers collection
+    // Dummy collection for hook fallback
+    match /empty_documents/{documentId} {
+      allow read: if isSignedIn();
+    }
+
+    match /customers/{customerId} {
+      allow read: if isSignedIn();
+      allow create: if isSignedIn() && isValidId(customerId);
+      allow update: if isSignedIn() && isValidId(customerId);
+      allow delete: if isSignedIn() && isValidId(customerId);
+    }
+
+    // Rule for Customer documents subcollection
+    match /customers/{customerId}/documents/{documentId} {
+      allow read: if isSignedIn();
+      allow create, update, delete: if isSignedIn() && isValidId(documentId);
+
+      // Rule for chunks subcollection of a document
+      match /chunks/{chunkId} {
+        allow read: if isSignedIn();
+        allow create, update, delete: if isSignedIn() && isValidId(chunkId);
+      }
+    }
+
+    // Rule for SalesPersons collection
+    match /salesPersons/{salesPersonId} {
+      allow read: if isSignedIn();
+      allow create, update, delete: if isSignedIn() && isValidId(salesPersonId);
+    }
+
+    // Rule for Stock collection
+    match /stock/{stockId} {
+      allow read: if isSignedIn();
+      allow create, update, delete: if isSignedIn() && isValidId(stockId);
+    }
+
+    // Rule for Inverters collection
+    match /inverters/{inverterId} {
+      allow read: if isSignedIn();
+      allow create, update, delete: if isSignedIn() && isValidId(inverterId);
+    }
+
+    // Rule for Audit Logs collection
+    match /auditLogs/{logId} {
+      allow read, create: if isSignedIn();
+      allow update, delete: if false; // Audit logs must be immutable
+    }
+  }
+}

@@ -1,0 +1,309 @@
+{
+  "entities": {
+    "Customer": {
+      "title": "Customer",
+      "description": "Represents a solar customer and their installation/subsidy workflow progress.",
+      "type": "object",
+      "properties": {
+        "customerNo": {
+          "type": "string",
+          "description": "Sequential auto-generated customer number like C-001."
+        },
+        "name": {
+          "type": "string"
+        },
+        "mobile": {
+          "type": "string"
+        },
+        "alternateMobile": {
+          "type": "string"
+        },
+        "address": {
+          "type": "string"
+        },
+        "village": {
+          "type": "string"
+        },
+        "taluka": {
+          "type": "string"
+        },
+        "district": {
+          "type": "string"
+        },
+        "pin": {
+          "type": "string"
+        },
+        "aadharNo": {
+          "type": "string"
+        },
+        "panNo": {
+          "type": "string"
+        },
+        "customerType": {
+          "type": "string",
+          "enum": ["Residential", "Commercial"]
+        },
+        "systemSize": {
+          "type": "string"
+        },
+        "salesPersonId": {
+          "type": "string"
+        },
+        "panelType": {
+          "type": "string",
+          "enum": ["DCR", "NON-DCR"]
+        },
+        "panelBrand": {
+          "type": "string"
+        },
+        "panelCapacity": {
+          "type": "string"
+        },
+        "inverterBrand": {
+          "type": "string"
+        },
+        "inverterSerialNo": {
+          "type": "string"
+        },
+        "inverterCapacity": {
+          "type": "string"
+        },
+        "nseStatus": {
+          "type": "string",
+          "enum": ["Pending", "Completed"]
+        },
+        "inspectionStatus": {
+          "type": "string",
+          "enum": ["Pending", "Completed"]
+        },
+        "nationalPortalStatus": {
+          "type": "string",
+          "enum": ["Pending", "Completed"]
+        },
+        "subsidyStatus": {
+          "type": "string",
+          "enum": ["Redeem", "Subsidy pending", "Disbursed"]
+        },
+        "bankLoan": {
+          "type": "object"
+        },
+        "downpayment": {
+          "type": "number"
+        },
+        "totalAmount": {
+          "type": "number"
+        },
+        "paidAmount": {
+          "type": "number"
+        },
+        "pendingAmount": {
+          "type": "number"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["customerNo", "name", "mobile", "address", "customerType", "systemSize"]
+    },
+    "SalesPerson": {
+      "title": "SalesPerson",
+      "description": "Represents a sales team member who gets linked to customer sales.",
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string"
+        },
+        "status": {
+          "type": "string",
+          "enum": ["active", "locked"]
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["name", "status"]
+    },
+    "StockItem": {
+      "title": "StockItem",
+      "description": "Inventory tracker for DCR/NON-DCR panel numbers and certificates.",
+      "type": "object",
+      "properties": {
+        "panelType": {
+          "type": "string",
+          "enum": ["DCR", "NON-DCR"]
+        },
+        "serialNumber": {
+          "type": "string"
+        },
+        "brand": {
+          "type": "string"
+        },
+        "capacity": {
+          "type": "string"
+        },
+        "pdfUrl": {
+          "type": "string"
+        },
+        "pdfName": {
+          "type": "string"
+        },
+        "date": {
+          "type": "string"
+        },
+        "assignedCustomerId": {
+          "type": "string"
+        },
+        "assignedCustomerName": {
+          "type": "string"
+        },
+        "status": {
+          "type": "string",
+          "enum": ["Available", "Assigned"]
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["panelType", "serialNumber", "brand", "capacity", "status"]
+    },
+    "CustomerDocument": {
+      "title": "CustomerDocument",
+      "description": "A document associated with a customer, including multiple drag-and-drop uploads.",
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string"
+        },
+        "type": {
+          "type": "string"
+        },
+        "size": {
+          "type": "number"
+        },
+        "dataUrl": {
+          "type": "string"
+        },
+        "category": {
+          "type": "string"
+        },
+        "uploadedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["name", "type", "dataUrl"]
+    },
+    "Inverter": {
+      "title": "Inverter",
+      "description": "Represents an inverter in warehouse inventory.",
+      "type": "object",
+      "properties": {
+        "brand": {
+          "type": "string"
+        },
+        "serialNumber": {
+          "type": "string"
+        },
+        "capacityKw": {
+          "type": "string"
+        },
+        "status": {
+          "type": "string",
+          "enum": ["Available", "Assigned"]
+        },
+        "assignedCustomerId": {
+          "type": "string"
+        },
+        "assignedCustomerName": {
+          "type": "string"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["brand", "serialNumber", "capacityKw", "status"]
+    },
+    "Chunk": {
+      "title": "Chunk",
+      "description": "A base64 data chunk of an uploaded file.",
+      "type": "object",
+      "properties": {
+        "chunk": {
+          "type": "string"
+        },
+        "index": {
+          "type": "number"
+        }
+      },
+      "required": ["chunk", "index"]
+    },
+    "AuditLog": {
+      "title": "AuditLog",
+      "description": "System-wide activity log to audit who made what changes and when.",
+      "type": "object",
+      "properties": {
+        "userName": {
+          "type": "string"
+        },
+        "userRole": {
+          "type": "string"
+        },
+        "action": {
+          "type": "string"
+        },
+        "details": {
+          "type": "string"
+        },
+        "targetName": {
+          "type": "string"
+        },
+        "targetId": {
+          "type": "string"
+        },
+        "timestamp": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["userName", "userRole", "action", "details"]
+    }
+  },
+  "firestore": {
+    "auditLogs": {
+      "schema": "AuditLog",
+      "description": "Collection of system-wide activity and change records."
+    },
+    "customers": {
+      "schema": "Customer",
+      "description": "Collection of solar customers."
+    },
+    "salesPersons": {
+      "schema": "SalesPerson",
+      "description": "Collection of company sales representatives."
+    },
+    "stock": {
+      "schema": "StockItem",
+      "description": "Collection of panel stock items."
+    },
+    "inverters": {
+      "schema": "Inverter",
+      "description": "Collection of inverter inventory items."
+    },
+    "customers/{customerId}/documents": {
+      "schema": "CustomerDocument",
+      "description": "Documents uploaded for a customer."
+    },
+    "customers/{customerId}/documents/{documentId}/chunks": {
+      "schema": "Chunk",
+      "description": "Chunks of custom uploaded files."
+    }
+  }
+}

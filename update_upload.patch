@@ -1,0 +1,31 @@
+--- src/components/DocumentUploadView.tsx
++++ src/components/DocumentUploadView.tsx
+@@ -194,6 +194,22 @@
+         } else {
+           dataUrl = await fileToBase64(file);
+         }
++        
++        const token = await getAccessToken();
++        const docRef = doc(collection(db, path));
++        
++        if (token) {
++          const fileBlob = await (await fetch(dataUrl)).blob();
++          const driveData = await uploadFileToDrive(fileBlob, file.name, fileBlob.type, token);
++          await setDoc(docRef, {
++            name: file.name,
++            type: fileBlob.type,
++            size: finalSize,
++            dataUrl: driveData.webViewLink,
++            isChunked: false,
++            category: forcedCategory,
++            uploadedAt: serverTimestamp(),
++            uploadedFrom: "portal",
++            isGoogleDrive: true,
++            driveFileId: driveData.id
++          });
++          return true;
++        }
+ 
+-        const docRef = doc(collection(db, path));
+-
+         // Chunk if dataUrl is larger than 800,000 characters (approx 800KB)

@@ -1,0 +1,89 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Space Grotesk", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+  
+  --color-brand-primary: #0f172a;
+  --color-brand-accent: #0284c7;
+
+  /* Redefine utility font sizes to be comfortably larger across the whole software */
+  --text-xs: 0.85rem;      /* originally 0.75rem (12px), scaled up to ~13.6px for eye comfort */
+  --text-sm: 0.95rem;      /* originally 0.875rem (14px), scaled up to ~15.2px */
+  --text-base: 1.05rem;    /* originally 1rem (16px), scaled up to ~16.8px */
+  --text-lg: 1.15rem;      /* originally 1.125rem (18px), scaled up to ~18.4px */
+  --text-xl: 1.35rem;      /* originally 1.25rem (20px), scaled up to ~21.6px */
+  --text-2xl: 1.65rem;     /* originally 1.5rem (24px), scaled up to ~26.4px */
+  --text-3xl: 2.1rem;      /* originally 1.875rem (30px), scaled up to ~33.6px */
+  --text-4xl: 2.6rem;      /* originally 2.25rem (36px), scaled up to ~41.6px */
+}
+
+body {
+  font-family: var(--font-sans);
+  background-color: #f8fafc;
+  color: #0f172a;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  font-size: 1.02rem; /* Comfortable base font size */
+}
+
+/* 
+  Eye-Care Accessibility Overrides:
+  Automatically scale up any arbitrary small font classes that are hardcoded 
+  in existing views to prevent eye strain.
+*/
+[class*="text-[9px]"],
+[class*="text-[8px]"] {
+  font-size: 0.75rem !important; /* Scale up tiny 8px-9px fonts to comfortable 12px */
+}
+
+[class*="text-[10px]"] {
+  font-size: 0.82rem !important; /* Scale up 10px fonts to comfortable ~13.1px */
+}
+
+[class*="text-[11px]"] {
+  font-size: 0.88rem !important; /* Scale up 11px fonts to comfortable ~14px */
+}
+
+[class*="text-xs"] {
+  font-size: 0.85rem !important; /* Guarantee comfortable size for text-xs */
+}
+
+[class*="text-sm"] {
+  font-size: 0.95rem !important; /* Guarantee comfortable size for text-sm */
+}
+
+
+/* Custom print-specific styles for customer invoices and receipts */
+@media print {
+  /* Hide scrollbars, disable overflows, and reset heights for all layout wrappers to prevent clipping of multiple pages */
+  html, body, #root, main, .flex-1, .p-8, .space-y-6, [class*="overflow-"] {
+    overflow: visible !important;
+    height: auto !important;
+    max-height: none !important;
+    background: white !important;
+    color: black !important;
+    padding: 0 !important;
+    margin: 0 !important;
+  }
+
+  .no-print, header, aside, button, .no-print-banner {
+    display: none !important;
+  }
+
+  /* Style the printed card container specifically */
+  .print-card {
+    border: none !important;
+    box-shadow: none !important;
+    background: white !important;
+    color: black !important;
+    padding: 24px !important;
+    margin: 0 !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    position: static !important;
+  }
+}
+

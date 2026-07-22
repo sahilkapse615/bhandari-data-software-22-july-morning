@@ -1,0 +1,8 @@
+{
+  "name": "Solar Software Bhandari",
+  "description": "A professional ERP and solar business management system for tracking customer installations, net metering, subsidy status, panels, and banking loan details.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

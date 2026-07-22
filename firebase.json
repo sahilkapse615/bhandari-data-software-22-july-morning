@@ -1,0 +1,8 @@
+{
+  "firestore": [
+    {
+      "database": "ai-studio-solarsoftwarebha-db015661-568c-4448-b3ed-5b679a83c204",
+      "rules": "firestore.rules"
+    }
+  ]
+}
